@@ -1,109 +1,233 @@
 <!doctype html>
-<html lang="en">
+<html lang="uz">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Plain — simple, calm, and considered." />
-    <title>Plain</title>
+    <meta name="theme-color" content="#11110f" />
+    <meta name="description" content="Shibui — kundalik hayot uchun kerakli mahsulotlar. Qulay xarid, ishonchli xizmat." />
+    <title>Shibui — qulay xarid</title>
     <style>
       :root {
-        --ink: #1c1c1c;
-        --paper: #f4f1ea;
-        --accent: #ff5c35;
+        color-scheme: dark;
+        --bg: #11110f;
+        --panel: #1a1a17;
+        --panel-soft: #22221e;
+        --gold: #d7b45a;
+        --gold-light: #f0d98f;
+        --text: #f5f2e9;
+        --muted: #aaa79c;
+        --line: rgba(240, 217, 143, .18);
+        --radius: 18px;
       }
-
       * { box-sizing: border-box; }
-
+      html { scroll-behavior: smooth; }
       body {
         margin: 0;
-        min-height: 100vh;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: Arial, Helvetica, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
-
-      main {
-        min-height: 100vh;
-        display: grid;
-        grid-template-rows: auto 1fr auto;
-        padding: 28px 36px;
+      a { color: inherit; text-decoration: none; }
+      button, input { font: inherit; }
+      button { color: inherit; }
+      .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+      .topline { background: #0b0b0a; color: var(--muted); text-align: center; padding: 9px 16px; font-size: 12px; letter-spacing: .04em; }
+      .topline strong { color: var(--gold-light); font-weight: 600; }
+      header { border-bottom: 1px solid var(--line); }
+      .header-inner { min-height: 78px; display: flex; align-items: center; gap: 28px; }
+      .brand { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+      .brand-mark { width: 38px; height: 38px; color: var(--gold); }
+      .brand-name { font-size: 20px; font-weight: 800; letter-spacing: .13em; }
+      .search { height: 44px; display: flex; flex: 1; background: var(--panel); border: 1px solid #35352f; border-radius: 12px; overflow: hidden; }
+      .search input { min-width: 0; width: 100%; color: var(--text); background: transparent; border: 0; outline: 0; padding: 0 15px; }
+      .search input::placeholder { color: #858379; }
+      .search button { width: 48px; border: 0; background: transparent; color: var(--gold); cursor: pointer; font-size: 20px; }
+      .cart { border: 1px solid var(--line); background: transparent; padding: 11px 15px; border-radius: 12px; cursor: pointer; white-space: nowrap; }
+      .cart-count { display: inline-grid; place-items: center; min-width: 21px; height: 21px; margin-left: 6px; border-radius: 50%; background: var(--gold); color: #17140c; font-size: 12px; font-weight: 800; }
+      nav { display: flex; gap: 26px; padding: 0 0 17px; color: var(--muted); font-size: 14px; }
+      nav a:hover, nav a:focus-visible { color: var(--gold-light); }
+      .hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 40px; min-height: 390px; padding: 48px 0 38px; }
+      .eyebrow { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+      h1 { max-width: 650px; margin: 16px 0; font-size: clamp(42px, 6vw, 72px); line-height: .99; letter-spacing: -.055em; }
+      h1 span { color: var(--gold-light); }
+      .hero-copy { max-width: 510px; color: var(--muted); font-size: 17px; line-height: 1.7; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+      .button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--gold); border-radius: 11px; padding: 13px 19px; background: var(--gold); color: #17140c; font-weight: 750; cursor: pointer; transition: transform .18s, background .18s; }
+      .button:hover { transform: translateY(-2px); background: var(--gold-light); }
+      .button.secondary { background: transparent; color: var(--text); border-color: #49483f; }
+      .hero-art { position: relative; min-height: 280px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: radial-gradient(ellipse at 50% 43%, rgba(215,180,90,.16), transparent 58%), linear-gradient(145deg, #20201b, #121210 72%); }
+      .hero-art::before, .hero-art::after { content: ""; position: absolute; border: 1px solid rgba(215,180,90,.18); border-radius: 50%; width: 245px; height: 245px; }
+      .hero-art::after { width: 185px; height: 185px; }
+      .hero-emblem { width: 132px; height: 132px; z-index: 1; color: var(--gold); filter: drop-shadow(0 8px 26px rgba(215,180,90,.2)); }
+      .art-caption { position: absolute; bottom: 20px; color: var(--muted); font-size: 11px; letter-spacing: .2em; }
+      .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 18px 0 48px; }
+      .benefit { display: flex; align-items: center; gap: 12px; padding: 15px; border: 1px solid #2e2e28; border-radius: 14px; background: rgba(255,255,255,.015); }
+      .benefit-icon { color: var(--gold); font-size: 20px; }
+      .benefit strong { display: block; font-size: 13px; }
+      .benefit small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+      section.catalog { padding: 15px 0 68px; }
+      .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 23px; }
+      h2 { margin: 0; font-size: clamp(27px, 4vw, 38px); letter-spacing: -.04em; }
+      .section-heading p { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
+      .categories { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 20px; }
+      .category { border: 1px solid #37372f; border-radius: 999px; padding: 9px 14px; background: transparent; color: var(--muted); cursor: pointer; font-size: 13px; }
+      .category:hover, .category.active { border-color: var(--gold); background: rgba(215,180,90,.1); color: var(--gold-light); }
+      .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+      .product { overflow: hidden; border: 1px solid #2c2c26; border-radius: var(--radius); background: var(--panel); transition: transform .2s, border-color .2s; }
+      .product:hover { transform: translateY(-4px); border-color: rgba(215,180,90,.48); }
+      .product-image { display: grid; place-items: center; aspect-ratio: 1.15; background: radial-gradient(circle at 50% 42%, #34332b, #20201c 65%); color: var(--gold); font-size: 55px; }
+      .product-body { padding: 15px; }
+      .product-tag { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+      .product h3 { margin: 8px 0 7px; font-size: 15px; }
+      .product-desc { min-height: 34px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+      .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 15px; }
+      .price { color: var(--text); font-weight: 750; font-size: 14px; }
+      .add { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--gold); cursor: pointer; font-size: 21px; }
+      .add:hover { background: var(--gold); color: #17140c; }
+      .empty { grid-column: 1 / -1; color: var(--muted); padding: 35px; text-align: center; border: 1px dashed #49483f; border-radius: 14px; }
+      .about { margin-bottom: 70px; padding: 30px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(110deg, rgba(215,180,90,.08), transparent 68%); }
+      .about h2 { font-size: 27px; }
+      .about p { max-width: 720px; margin: 12px 0 0; color: var(--muted); line-height: 1.7; }
+      footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: 12px; }
+      .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+      .toast { position: fixed; right: 20px; bottom: 20px; z-index: 5; padding: 13px 17px; border: 1px solid var(--gold); border-radius: 12px; background: #22221e; color: var(--text); box-shadow: 0 10px 35px #0008; opacity: 0; transform: translateY(10px); pointer-events: none; transition: .2s; }
+      .toast.show { opacity: 1; transform: translateY(0); }
+      @media (max-width: 850px) { .hero { grid-template-columns: 1fr .8fr; gap: 20px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 600px) {
+        .wrap { width: min(100% - 28px, 1180px); }
+        .header-inner { flex-wrap: wrap; gap: 12px; padding: 15px 0; }
+        .brand { margin-right: auto; }
+        .search { order: 3; flex-basis: 100%; }
+        .cart { padding: 9px 10px; font-size: 13px; }
+        nav { gap: 17px; overflow-x: auto; padding-bottom: 14px; }
+        .hero { grid-template-columns: 1fr; padding: 40px 0 25px; }
+        .hero-art { min-height: 220px; }
+        .hero-copy { font-size: 15px; }
+        .benefits { grid-template-columns: 1fr; padding-bottom: 36px; }
+        .section-heading { align-items: start; flex-direction: column; }
+        .grid { gap: 10px; }
+        .product-body { padding: 11px; }
+        .product h3 { font-size: 13px; }
+        .product-desc { font-size: 11px; }
+        .product-image { font-size: 43px; }
+        .about { padding: 22px; }
+        .footer-inner { flex-direction: column; gap: 7px; }
       }
-
-      header, footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .brand {
-        font-size: 20px;
-        font-weight: 800;
-        letter-spacing: -0.04em;
-      }
-
-      nav { display: flex; gap: 24px; }
-      nav a, footer a {
-        color: inherit;
-        text-decoration: none;
-        font-size: 14px;
-      }
-
-      .hero {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        max-width: 1100px;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(70px, 14vw, 210px);
-        line-height: 0.78;
-        letter-spacing: -0.085em;
-      }
-
-      .dot { color: var(--accent); }
-
-      .intro {
-        width: min(420px, 80%);
-        margin: 52px 0 0 auto;
-        font-size: clamp(18px, 2vw, 28px);
-        line-height: 1.25;
-        letter-spacing: -0.02em;
-      }
-
-      footer {
-        border-top: 1px solid rgba(28, 28, 28, 0.2);
-        padding-top: 18px;
-      }
-
-      @media (max-width: 640px) {
-        main { padding: 20px; }
-        nav { gap: 12px; }
-        h1 { font-size: clamp(64px, 22vw, 120px); }
-        .intro { width: 100%; margin-top: 40px; }
-      }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
     </style>
   </head>
   <body>
-    <main>
-      <header>
-        <div class="brand">PLAIN.</div>
-        <nav aria-label="Primary navigation">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-        </nav>
-      </header>
+    <div class="topline"><strong>Shibui</strong> — kundalik xaridlar uchun qulay onlayn do‘kon</div>
+    <header>
+      <div class="wrap">
+        <div class="header-inner">
+          <a class="brand" href="#home" aria-label="Shibui bosh sahifa">
+            <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M9 34V15a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v19a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4Z" stroke="currentColor" stroke-width="2.4"/><path d="M17 12V9a7 7 0 0 1 14 0v3M12 30l8-8 6 5 11-12m-7 0h7v7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="brand-name">SHIBUI</span>
+          </a>
+          <form class="search" id="search-form" role="search"><input id="search-input" type="search" placeholder="Mahsulotlarni qidiring..." aria-label="Mahsulot qidirish"><button aria-label="Qidirish" type="submit">⌕</button></form>
+          <button class="cart" id="cart-button" type="button" aria-label="Savatni ko‘rish">Savat <span class="cart-count" id="cart-count">0</span></button>
+        </div>
+        <nav aria-label="Asosiy navigatsiya"><a href="#home">Bosh sahifa</a><a href="#catalog">Katalog</a><a href="#about">Biz haqimizda</a></nav>
+      </div>
+    </header>
 
-      <section class="hero" aria-labelledby="title">
-        <h1 id="title">Plain<span class="dot">.</span></h1>
-        <p class="intro">Simple ideas. Clear thinking. Thoughtful things made for everyday life.</p>
+    <main id="home" class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">Yangi xarid tajribasi</div>
+          <h1 id="hero-title">Kerakli narsalar.<br><span>Oson xarid.</span></h1>
+          <p class="hero-copy">Shibui — kundalik hayotingiz uchun foydali mahsulotlarni bir joyga jamlagan onlayn do‘kon. O‘zingizga keraklisini toping va xaridni qulay boshlang.</p>
+          <div class="hero-actions"><a class="button" href="#catalog">Katalogni ko‘rish <span aria-hidden="true">&nbsp;→</span></a><a class="button secondary" href="#about">Shibui haqida</a></div>
+        </div>
+        <div class="hero-art" aria-label="Shibui do‘koni belgisi"><svg class="hero-emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="48" stroke="currentColor" stroke-width="2"/><path d="M25 78V43a6 6 0 0 1 6-6h58a6 6 0 0 1 6 6v35a7 7 0 0 1-7 7H32a7 7 0 0 1-7-7Z" stroke="currentColor" stroke-width="3"/><path d="M44 37v-7a16 16 0 0 1 32 0v7M30 71l18-18 13 12 28-29m-17 0h17v17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="art-caption">ISHONCHLI • QULAY • SODDA</span></div>
       </section>
 
-      <footer>
-        <span>© 2026</span>
-        <a href="mailto:hello@plain.example">Contact</a>
-      </footer>
+      <section class="benefits" aria-label="Xarid afzalliklari">
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true">◇</span><div><strong>Tanlangan mahsulotlar</strong><small>Har kungi ehtiyojlar uchun</small></div></div>
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true">↗</span><div><strong>Qulay xarid</strong><small>Mahsulotlarni oson toping</small></div></div>
+        <div class="benefit"><span class="benefit-icon" aria-hidden="true">♡</span><div><strong>E'tiborli xizmat</strong><small>Siz uchun sodda tajriba</small></div></div>
+      </section>
+
+      <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading"><div><h2 id="catalog-title">Ommabop mahsulotlar</h2><p>Shibui katalogidan o‘zingizga keraklisini tanlang.</p></div></div>
+        <div class="categories" aria-label="Mahsulot kategoriyalari">
+          <button class="category active" data-category="all" type="button">Barchasi</button>
+          <button class="category" data-category="tech" type="button">Elektronika</button>
+          <button class="category" data-category="home" type="button">Uy uchun</button>
+          <button class="category" data-category="style" type="button">Uslub</button>
+        </div>
+        <div class="grid" id="product-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="about" id="about">
+        <div class="eyebrow">Shibui haqida</div>
+        <h2>Yaxshi xarid — oson bo‘lishi kerak.</h2>
+        <p>Shibui turli kundalik mahsulotlarni qulay onlayn xarid qilish uchun yaratilmoqda. Hozircha bu sahifadagi mahsulotlar va narxlar namuna sifatida berilgan — haqiqiy katalog, yetkazib berish shartlari va aloqa ma'lumotlarini нэ��ж оруулахингиз мумкин.</p>
+      </section>
     </main>
+
+    <footer><div class="wrap footer-inner"><span>© <span id="year"></span> Shibui. Barcha huquqlar himoyalangan.</span><span>Onlayn xarid — sodda va qulay.</span></div></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      // Demo katalog: haqiqiy mahsulotlar va narxlar bilan almashtiring.
+      const products = [
+        { name: 'Simsiz quloqchin', category: 'tech', label: 'Elektronika', desc: 'Kundalik foydalanish uchun qulay ovoz.', price: '249 000', icon: '♫' },
+        { name: 'Termos idish', category: 'home', label: 'Uy uchun', desc: 'Ichimlikni uzoq vaqt iliq saqlaydi.', price: '129 000', icon: '♨' },
+        { name: 'Shahar ryukzagi', category: 'style', label: 'Uslub', desc: 'Yengil va kundalik foydalanishga mos.', price: '319 000', icon: '▱' },
+        { name: 'Stol chirog‘i', category: 'home', label: 'Uy uchun', desc: 'Ish va o‘qish uchun yumshoq yorug‘lik.', price: '189 000', icon: '☼' },
+        { name: 'Portativ quvvatlagich', category: 'tech', label: 'Elektronika', desc: 'Yo‘lda qurilmalaringizni quvvatlang.', price: '199 000', icon: '▰' },
+        { name: 'Kundalik sumka', category: 'style', label: 'Uslub', desc: 'Sodda dizayn va qulay joylashuv.', price: '279 000', icon: '◇' },
+        { name: 'Suv idishi', category: 'home', label: 'Uy uchun', desc: 'Qayta ishlatiladigan yengil idish.', price: '79 000', icon: '♧' },
+        { name: 'Bluetooth karnay', category: 'tech', label: 'Elektronika', desc: 'Ixcham korpusda yoqimli musiqa.', price: '289 000', icon: '◖' }
+      ];
+      const grid = document.getElementById('product-grid');
+      const searchInput = document.getElementById('search-input');
+      const count = document.getElementById('cart-count');
+      const toast = document.getElementById('toast');
+      let selectedCategory = 'all';
+      let cartCount = 0;
+      let toastTimer;
+
+      function renderProducts() {
+        const term = searchInput.value.trim().toLocaleLowerCase('uz');
+        const shown = products.filter(product =>
+          (selectedCategory === 'all' || product.category === selectedCategory) &&
+          (product.name.toLocaleLowerCase('uz').includes(term) || product.desc.toLocaleLowerCase('uz').includes(term) || product.label.toLocaleLowerCase('uz').includes(term))
+        );
+        grid.innerHTML = shown.length ? shown.map(product => `
+          <article class="product">
+            <div class="product-image" aria-hidden="true">${product.icon}</div>
+            <div class="product-body">
+              <div class="product-tag">${product.label}</div>
+              <h3>${product.name}</h3>
+              <p class="product-desc">${product.desc}</p>
+              <div class="product-bottom"><span class="price">${product.price} so‘m</span><button class="add" type="button" aria-label="${product.name} savatga qo‘shish">+</button></div>
+            </div>
+          </article>`).join('') : '<div class="empty">Bu qidiruv bo‘yicha mahsulot topilmadi.</div>';
+        grid.querySelectorAll('.add').forEach(button => button.addEventListener('click', () => {
+          cartCount += 1;
+          count.textContent = cartCount;
+          showToast('Mahsulot savatga qo‘shildi');
+        }));
+      }
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+      document.querySelectorAll('.category').forEach(button => button.addEventListener('click', () => {
+        document.querySelector('.category.active')?.classList.remove('active');
+        button.classList.add('active');
+        selectedCategory = button.dataset.category;
+        renderProducts();
+      }));
+      document.getElementById('search-form').addEventListener('submit', event => { event.preventDefault(); renderProducts(); });
+      searchInput.addEventListener('input', renderProducts);
+      document.getElementById('cart-button').addEventListener('click', () => showToast(cartCount ? `Savatda ${cartCount} ta mahsulot bor` : 'Savatingiz hozircha bo‘sh'));
+      document.getElementById('year').textContent = new Date().getFullYear();
+      renderProducts();
+    </script>
   </body>
 </html>
